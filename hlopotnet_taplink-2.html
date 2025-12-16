@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>хлопот.нет - Прокачай свои навыки! 🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink: #FF6B9D;
+            --blue: #4FC3F7;
+            --white: #FFFFFF;
+            --dark: #2D3142;
+            --light-pink: #FFE5EF;
+            --light-blue: #E3F2FD;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, var(--light-pink) 0%, var(--light-blue) 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 107, 157, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(79, 195, 247, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 107, 157, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: bgPulse 15s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--pink) 0%, var(--blue) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+            animation: float 3s ease-in-out infinite;
+            border: 5px solid var(--white);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 25px;
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+
+        .sparkle:nth-child(1) { top: -10px; left: -10px; animation-delay: 0s; }
+        .sparkle:nth-child(2) { top: -10px; right: -10px; animation-delay: 0.3s; }
+        .sparkle:nth-child(3) { bottom: -10px; left: -10px; animation-delay: 0.6s; }
+        .sparkle:nth-child(4) { bottom: -10px; right: -10px; animation-delay: 0.9s; }
+
+        @keyframes sparkle {
+            0%, 100% { 
+                opacity: 0;
+                transform: scale(0.5) rotate(0deg);
+            }
+            50% { 
+                opacity: 1;
+                transform: scale(1.2) rotate(180deg);
+            }
+        }
+
+        h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--pink) 0%, var(--blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .subtitle {
+            font-size: 17px;
+            color: var(--dark);
+            font-weight: 600;
+            opacity: 0.8;
+        }
+
+        .progress-section {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .user-input {
+            width: 100%;
+            padding: 15px;
+            border: 3px solid var(--light-pink);
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+            font-family: 'Nunito', sans-serif;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .user-input:focus {
+            border-color: var(--pink);
+            box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+        }
+
+        .level-badge {
+            background: linear-gradient(135deg, var(--pink) 0%, var(--blue) 100%);
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 20px;
+            display: inline-block;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .progress-bar-container {
+            background: var(--light-pink);
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--pink) 0%, var(--blue) 100%);
+            border-radius: 15px;
+            transition: width 1s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            font-weight: 700;
+            color: var(--white);
+            font-size: 14px;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .level-info {
+            display: flex;
+            justify-content: space-between;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .lesson-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out both;
+        }
+
+        .lesson-card:nth-child(1) { animation-delay: 0.3s; }
+        .lesson-card:nth-child(2) { animation-delay: 0.4s; }
+        .lesson-card:nth-child(3) { animation-delay: 0.5s; }
+        .lesson-card:nth-child(4) { animation-delay: 0.6s; }
+        .lesson-card:nth-child(5) { animation-delay: 0.7s; }
+
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--pink) 0%, var(--blue) 100%);
+        }
+
+        .lesson-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .lesson-icon {
+            font-size: 35px;
+            margin-right: 15px;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .lesson-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .lesson-description {
+            color: var(--dark);
+            opacity: 0.7;
+            font-size: 15px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .lesson-button {
+            background: linear-gradient(135deg, var(--pink) 0%, var(--blue) 100%);
+            color: var(--white);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+            width: 100%;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .lesson-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+        }
+
+        .lesson-button:active {
+            transform: scale(0.98);
+        }
+
+        .lesson-button.completed {
+            background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%);
+            cursor: default;
+        }
+
+        .lesson-button.completed::after {
+            content: ' ✓';
+        }
+
+        .achievements-section {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.8s ease-out 0.8s both;
+        }
+
+        .achievements-section .section-title::before {
+            content: '🏆';
+            margin-right: 10px;
+            font-size: 32px;
+        }
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 15px;
+        }
+
+        .achievement {
+            background: var(--light-pink);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .achievement:hover {
+            transform: scale(1.1) rotate(5deg);
+            background: var(--light-blue);
+        }
+
+        .achievement.unlocked {
+            background: linear-gradient(135deg, var(--pink) 0%, var(--blue) 100%);
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+        }
+
+        .achievement-icon {
+            font-size: 35px;
+            margin-bottom: 5px;
+            filter: grayscale(100%);
+            opacity: 0.3;
+        }
+
+        .achievement.unlocked .achievement-icon {
+            filter: grayscale(0%);
+            opacity: 1;
+            animation: bounce 0.6s ease-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .achievement-name {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .achievement.unlocked .achievement-name {
+            color: var(--white);
+        }
+
+        .bonus-counter {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: var(--white);
+            padding: 15px 25px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            font-weight: 800;
+            font-size: 22px;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+            margin: 20px 0;
+            animation: wiggle 2s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        .bonus-counter::before {
+            content: '🎉';
+            margin-right: 10px;
+            font-size: 28px;
+        }
+
+        .leaderboard {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.8s ease-out 0.9s both;
+        }
+
+        .leaderboard .section-title::before {
+            content: '🏅';
+            margin-right: 10px;
+            font-size: 32px;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: var(--light-pink);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .leaderboard-item:hover {
+            background: var(--light-blue);
+            transform: translateX(5px);
+        }
+
+        .leaderboard-rank {
+            font-size: 24px;
+            font-weight: 800;
+            margin-right: 15px;
+            width: 40px;
+            text-align: center;
+            color: var(--pink);
+        }
+
+        .leaderboard-name {
+            flex: 1;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .leaderboard-score {
+            font-weight: 800;
+            color: var(--blue);
+            font-size: 18px;
+        }
+
+        .contacts {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.8s ease-out 1s both;
+        }
+
+        .contacts .section-title::before {
+            content: '📱';
+            margin-right: 10px;
+            font-size: 32px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--pink) 0%, var(--blue) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) rotate(10deg);
+            box-shadow: 0 10px 25px rgba(255, 107, 157, 0.4);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            animation: bounceIn 0.6s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: rotate 1s ease-in-out;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg) scale(0); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .modal-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .modal-text {
+            font-size: 18px;
+            color: var(--dark);
+            opacity: 0.8;
+            margin-bottom: 25px;
+        }
+
+        .modal-close {
+            background: linear-gradient(135deg, var(--pink) 0%, var(--blue) 100%);
+            color: var(--white);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+        }
+
+        .modal-close:hover {
+            transform: scale(1.05);
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--pink);
+            position: absolute;
+            animation: confetti-fall 3s linear;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 32px;
+            }
+            .subtitle {
+                font-size: 15px;
+            }
+            .lesson-card {
+                padding: 15px;
+            }
+            .lesson-title {
+                font-size: 18px;
+            }
+            .achievement-grid {
+                grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок -->
+        <div class="header">
+            <div class="logo-container">
+                <div class="logo">🎉</div>
+                <div class="sparkle">✨</div>
+                <div class="sparkle">✨</div>
+                <div class="sparkle">✨</div>
+                <div class="sparkle">✨</div>
+            </div>
+            <h1>хлопот.нет</h1>
+            <p class="subtitle">Прокачай навыки аниматора и повышай свою зарплату! 🚀</p>
+        </div>
+
+        <!-- Блок приветствия и описания -->
+        <div class="progress-section">
+            <div class="section-title">
+                👋 Добро пожаловать!
+            </div>
+            <p style="color: var(--dark); opacity: 0.8; line-height: 1.6; margin-bottom: 20px; text-align: center;">
+                При прохождении данного обучения вы сможете получить новые навыки и повысить свою зарплату! 
+                Каждый урок приближает вас к мастерству анимации! 🎯
+            </p>
+            <div style="margin-top: 20px;">
+                <label for="userName" style="display: block; font-weight: 700; color: var(--dark); margin-bottom: 10px; text-align: center;">
+                    Как тебя зовут?
+                </label>
+                <input 
+                    type="text" 
+                    id="userName" 
+                    class="user-input"
+                    placeholder="Введи своё имя" 
+                >
+            </div>
+        </div>
+
+        <!-- Блок прогресса -->
+        <div class="progress-section">
+            <div class="level-badge" id="currentLevel">🎯 Хлопотёнок</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar" style="width: 0%;">0%</div>
+            </div>
+            <div class="level-info">
+                <span id="currentXP">Урок 0 из 5</span>
+                <span id="nextLevel">Следующий: Хлопушек</span>
+            </div>
+            <div class="bonus-counter" id="bonusCounter">0 хлопушек</div>
+        </div>
+
+        <!-- Уроки -->
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <div class="lesson-icon">🎭</div>
+                <div class="lesson-title">Урок 1: это BAZA</div>
+            </div>
+            <p class="lesson-description">
+                Познакомьтесь с миром анимации! Знакомство с командой и реквизитом, изучение стандартов проведения мероприятий 🎉
+            </p>
+            <button class="lesson-button" onclick="completeLesson(1)">Отметить урок</button>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <div class="lesson-icon">🎨</div>
+                <div class="lesson-title">Урок 2: практика с элитным хлопцем</div>
+            </div>
+            <p class="lesson-description">
+                Учимся на практике проводить мероприятие под контролем наставника. Старший аниматор передаст тебе все секреты! 🌟
+            </p>
+            <button class="lesson-button" onclick="completeLesson(2)">Отметить урок</button>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <div class="lesson-icon">🎪</div>
+                <div class="lesson-title">Урок 3: грим и бьюти-образы</div>
+            </div>
+            <p class="lesson-description">
+                Учимся рисовать профессиональный грим себе и детям. От волшебных фей до супергероев! 🎨✨
+            </p>
+            <button class="lesson-button" onclick="completeLesson(3)">Отметить урок</button>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <div class="lesson-icon">🎤</div>
+                <div class="lesson-title">Урок 4: Мастер шоу</div>
+            </div>
+            <p class="lesson-description">
+                Поздравляем! Теперь ты Легендарный Хлопец и можешь проводить шоу-программы. Учимся проводить шоу с жидким азотом и опасными животными! 🔥🐍
+            </p>
+            <button class="lesson-button" onclick="completeLesson(4)">Отметить урок</button>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <div class="lesson-icon">⚡</div>
+                <div class="lesson-title">Урок 5: Экстрим-навыки</div>
+            </div>
+            <p class="lesson-description">
+                Проведение общегородских, подростковых и корпоративных мероприятий. Финальный босс - стань Элитным Хлопцем! 💎🚀
+            </p>
+            <button class="lesson-button" onclick="completeLesson(5)">Отметить урок</button>
+        </div>
+
+        <!-- Ачивки -->
+        <div class="achievements-section">
+            <h2 class="section-title">Твои достижения</h2>
+            <div class="achievement-grid">
+                <div class="achievement" data-achievement="first">
+                    <div class="achievement-icon">🌟</div>
+                    <div class="achievement-name">Первый шаг</div>
+                </div>
+                <div class="achievement" data-achievement="halfway">
+                    <div class="achievement-icon">🔥</div>
+                    <div class="achievement-name">На полпути</div>
+                </div>
+                <div class="achievement" data-achievement="complete">
+                    <div class="achievement-icon">👑</div>
+                    <div class="achievement-name">Завершил всё</div>
+                </div>
+                <div class="achievement" data-achievement="homework">
+                    <div class="achievement-icon">📚</div>
+                    <div class="achievement-name">Домашка вовремя</div>
+                </div>
+                <div class="achievement" data-achievement="speed">
+                    <div class="achievement-icon">⚡</div>
+                    <div class="achievement-name">Скоростной</div>
+                </div>
+                <div class="achievement" data-achievement="perfect">
+                    <div class="achievement-icon">💎</div>
+                    <div class="achievement-name">Перфекционист</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Лидерборд -->
+        <div class="leaderboard">
+            <h2 class="section-title">Топ аниматоров</h2>
+            <div class="leaderboard-item">
+                <div class="leaderboard-rank">🥇</div>
+                <div class="leaderboard-name">Максим "Весельчак"</div>
+                <div class="leaderboard-score">2850 🎉</div>
+            </div>
+            <div class="leaderboard-item">
+                <div class="leaderboard-rank">🥈</div>
+                <div class="leaderboard-name">Анна "Супер Звезда"</div>
+                <div class="leaderboard-score">2720 🎉</div>
+            </div>
+            <div class="leaderboard-item">
+                <div class="leaderboard-rank">🥉</div>
+                <div class="leaderboard-name">Дима "Энерджайзер"</div>
+                <div class="leaderboard-score">2650 🎉</div>
+            </div>
+            <div class="leaderboard-item">
+                <div class="leaderboard-rank">4</div>
+                <div class="leaderboard-name">Катя "Улыбка"</div>
+                <div class="leaderboard-score">2480 🎉</div>
+            </div>
+            <div class="leaderboard-item">
+                <div class="leaderboard-rank">5</div>
+                <div class="leaderboard-name">Саша "Мега Фан"</div>
+                <div class="leaderboard-score">2310 🎉</div>
+            </div>
+        </div>
+
+        <!-- Контакты -->
+        <div class="contacts">
+            <h2 class="section-title">Связаться с нами</h2>
+            <p style="text-align: center; color: var(--dark); opacity: 0.8; margin-bottom: 10px;">
+                Есть вопросы? Давай общаться!
+            </p>
+            <div class="social-links">
+                <a href="https://t.me/nataliachaisberk" class="social-link" title="Telegram" target="_blank">✈️</a>
+                <a href="https://vk.com/hlopotnet_vrn" class="social-link" title="VK" target="_blank">💙</a>
+                <a href="https://wa.me/79951484729" class="social-link" title="WhatsApp" target="_blank">💚</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модалка поздравления -->
+    <div class="modal" id="congratsModal">
+        <div class="modal-content">
+            <div class="modal-icon">🎉</div>
+            <h2 class="modal-title">Ура! Урок пройден!</h2>
+            <p class="modal-text">Ты получил ачивку и +50 хлопушек! Так держать, чемпион! 🚀</p>
+            <button class="modal-close" onclick="closeModal()">Отлично!</button>
+        </div>
+    </div>
+
+    <!-- Модалка завершения всего обучения -->
+    <div class="modal" id="completionModal">
+        <div class="modal-content">
+            <div class="modal-icon">🎓</div>
+            <h2 class="modal-title">Поздравляем с прохождением обучения!</h2>
+            <p class="modal-text" id="completionText">Теперь вы можете получить паспорт аниматора! Вы достигли уровня Элитный Хлопец! 💎</p>
+            <button class="modal-close" onclick="closeCompletionModal()">Супер!</button>
+        </div>
+    </div>
+
+    <script>
+        let completedLessons = 0;
+        let bonusPoints = 0;
+        const totalLessons = 5;
+        let userName = '';
+
+        const levels = [
+            { name: '🎯 Хлопотёнок', lessons: 0 },
+            { name: '🔥 Хлопушек', lessons: 1 },
+            { name: '⚡ Уверенный Хлопушек', lessons: 2 },
+            { name: '👑 Легендарный Хлопец', lessons: 3 },
+            { name: '💎 Элитный Хлопец', lessons: 5 }
+        ];
+
+        // Загрузка имени при загрузке страницы
+        window.addEventListener('load', function() {
+            const savedName = localStorage.getItem('hlopotnet_username');
+            if (savedName) {
+                document.getElementById('userName').value = savedName;
+                userName = savedName;
+            }
+            
+            // Обновляем имя при вводе
+            document.getElementById('userName').addEventListener('input', function() {
+                userName = this.value;
+                if (userName) {
+                    localStorage.setItem('hlopotnet_username', userName);
+                }
+            });
+        });
+
+        function getCurrentLevel() {
+            for (let i = levels.length - 1; i >= 0; i--) {
+                if (completedLessons >= levels[i].lessons) {
+                    return i;
+                }
+            }
+            return 0;
+        }
+
+        function updateProgress() {
+            const progress = (completedLessons / totalLessons) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('progressBar').textContent = Math.round(progress) + '%';
+            
+            const currentLevelIndex = getCurrentLevel();
+            document.getElementById('currentLevel').textContent = levels[currentLevelIndex].name;
+            document.getElementById('currentXP').textContent = `Урок ${completedLessons} из ${totalLessons}`;
+            
+            if (currentLevelIndex < levels.length - 1) {
+                document.getElementById('nextLevel').textContent = `Следующий: ${levels[currentLevelIndex + 1].name.substring(3)}`;
+            } else {
+                document.getElementById('nextLevel').textContent = 'Макс уровень! 🏆';
+            }
+            
+            document.getElementById('bonusCounter').textContent = bonusPoints + ' хлопушек';
+        }
+
+        function completeLesson(lessonNumber) {
+            const button = event.target;
+            
+            if (button.classList.contains('completed')) {
+                return;
+            }
+            
+            completedLessons++;
+            bonusPoints += 50;
+            
+            button.classList.add('completed');
+            button.textContent = 'Пройдено';
+            
+            updateProgress();
+            
+            // Проверяем, все ли уроки пройдены
+            if (completedLessons === totalLessons) {
+                setTimeout(() => {
+                    showCompletionModal();
+                }, 1000);
+            } else {
+                showModal();
+            }
+            
+            createConfetti();
+            
+            // Разблокировка ачивок
+            if (completedLessons === 1) {
+                unlockAchievement('first');
+            }
+            if (completedLessons === 3) {
+                unlockAchievement('halfway');
+            }
+            if (completedLessons === 5) {
+                unlockAchievement('complete');
+            }
+        }
+
+        function unlockAchievement(achievementId) {
+            const achievement = document.querySelector(`[data-achievement="${achievementId}"]`);
+            if (achievement) {
+                achievement.classList.add('unlocked');
+            }
+        }
+
+        function showModal() {
+            document.getElementById('congratsModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('congratsModal').classList.remove('active');
+        }
+
+        function showCompletionModal() {
+            const modal = document.getElementById('completionModal');
+            const text = document.getElementById('completionText');
+            
+            if (userName) {
+                text.textContent = `${userName}, теперь вы можете получить паспорт аниматора! Вы достигли уровня Элитный Хлопец! 💎`;
+            } else {
+                text.textContent = 'Теперь вы можете получить паспорт аниматора! Вы достигли уровня Элитный Хлопец! 💎';
+            }
+            
+            modal.classList.add('active');
+            
+            // Дополнительное конфетти для завершения!
+            setTimeout(() => createConfetti(), 300);
+            setTimeout(() => createConfetti(), 600);
+        }
+
+        function closeCompletionModal() {
+            document.getElementById('completionModal').classList.remove('active');
+        }
+
+        function createConfetti() {
+            const colors = ['#FF6B9D', '#4FC3F7', '#FFD700', '#FF4081', '#00BCD4'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        // Закрытие модалок по клику вне них
+        document.getElementById('congratsModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        document.getElementById('completionModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCompletionModal();
+            }
+        });
+
+        updateProgress();
+    </script>
+</body>
+</html>
